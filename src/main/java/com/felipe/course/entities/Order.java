@@ -88,6 +88,12 @@ public class Order implements Serializable {
         return orderItems;
     }
 
+    public Double getTotal() {
+        return this.orderItems.stream()
+                .mapToDouble(OrderItem::getSubTotal)
+                .sum();
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
